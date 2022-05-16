@@ -4,6 +4,9 @@
 ***
 ### Different data warehouse design
 ***
+Data warehouse: centralized, component-based
+centralized: EDW (relations & non relational), Data Lake (non relational, big data)
+component-based: architect (DW+DM, DM-> DM Bus), non architect (federated DMs)
 ![image](https://user-images.githubusercontent.com/19759637/168517486-a19396b9-9c74-487a-ad64-08a6a7bbd3ae.png)
 **Operational Data Store (ODS)**: focus on current data, often real-time data source.
 
