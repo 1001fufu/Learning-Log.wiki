@@ -1,4 +1,5 @@
 **Study Link**: https://www.udemy.com/course/data-warehouse-fundamentals-for-beginners/learn/lecture/17728292#overview
+2 important aspects: data warehouse architecture + design engineering.
 
 ***
 ### Different data warehouse design
