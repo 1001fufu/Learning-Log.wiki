@@ -29,4 +29,23 @@ Staging layer could be persistent or non-persistent.
 ![image](https://user-images.githubusercontent.com/19759637/168537908-27336464-a080-4e2a-8e5b-028730e21113.png)
 ![image](https://user-images.githubusercontent.com/19759637/168538088-8a876832-d669-4ad2-a6d0-edbe95d48416.png)
 
+***
+
+# Design Engineer
+
+***
+![image](https://user-images.githubusercontent.com/19759637/168562439-891d85d8-7c50-4053-9c7c-fcbed3d91cdb.png)
+
+***
+
+Star Schema vs Snowflake Schema
+
+***
+![image](https://user-images.githubusercontent.com/19759637/168577276-ffff06f4-b175-483b-bc9e-ab76ed0b689c.png)
+
+![image](https://user-images.githubusercontent.com/19759637/168577537-433f51bb-f4a2-4743-b468-5c10a27e91b4.png)
+
+![image](https://user-images.githubusercontent.com/19759637/168578160-113f1740-ef29-431c-8984-cbe229a77c5e.png)
+![image](https://user-images.githubusercontent.com/19759637/168578324-787f2ee4-81d3-4919-b41e-b5dbcd38cd8f.png)
+
 
