@@ -10,11 +10,7 @@
 ***
 ### How data bring value to organization
 ***
-![image](https://user-images.githubusercontent.com/19759637/168535358-70dd81df-e090-4b71-a13e-6e7c7c9ff3a2.png)
-
-![image](https://user-images.githubusercontent.com/19759637/168535975-1aad2021-e4e0-4421-bede-0d97f814fc4b.png)
-
-![image](https://user-images.githubusercontent.com/19759637/168536232-fbf0b8c2-bf16-4bdb-bebb-0a224e6eeab2.png)
+BI + Data Warehouse/Data Lake/ODS
 
 ***
 ### Different situations for different design at staging layer
@@ -34,7 +30,6 @@ Staging layer could be persistent or non-persistent.
 # Design Engineer
 
 ***
-![image](https://user-images.githubusercontent.com/19759637/168562439-891d85d8-7c50-4053-9c7c-fcbed3d91cdb.png)
 
 ***
 
@@ -45,8 +40,6 @@ Star Schema vs Snowflake Schema
 
 ![image](https://user-images.githubusercontent.com/19759637/168577537-433f51bb-f4a2-4743-b468-5c10a27e91b4.png)
 
-![image](https://user-images.githubusercontent.com/19759637/168578160-113f1740-ef29-431c-8984-cbe229a77c5e.png)
-![image](https://user-images.githubusercontent.com/19759637/168578324-787f2ee4-81d3-4919-b41e-b5dbcd38cd8f.png)
 
 Natural key travels from source system to data warehouse.
 Surrogate key: generate by database itself or key management system, no business meaning.
