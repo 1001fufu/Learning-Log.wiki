@@ -48,4 +48,7 @@ Star Schema vs Snowflake Schema
 ![image](https://user-images.githubusercontent.com/19759637/168578160-113f1740-ef29-431c-8984-cbe229a77c5e.png)
 ![image](https://user-images.githubusercontent.com/19759637/168578324-787f2ee4-81d3-4919-b41e-b5dbcd38cd8f.png)
 
-
+Natural key travels from source system to data warehouse.
+Surrogate key: generate by database itself or key management system, no business meaning.
+![image](https://user-images.githubusercontent.com/19759637/168579917-7611ff14-8bf4-47b4-a235-55fd6e84de88.png)
+Best practice: use Surrogate key.
