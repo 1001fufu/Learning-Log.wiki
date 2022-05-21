@@ -48,3 +48,13 @@ Natural key travels from source system to data warehouse.
 Surrogate key: generate by database itself or key management system, no business meaning.
 ![image](https://user-images.githubusercontent.com/19759637/168579917-7611ff14-8bf4-47b4-a235-55fd6e84de88.png)
 Best practice: use Surrogate key.
+
+# DIMENSION TABLE
+SNOW FLAKE VS STAR Schema
+SNOW flake has more tables, primary keys/foreign keys
+
+# FACT TABLE
+Transaction Fact tables
+Periodic Snapshot Fact tables
+Accumulating Snapshot Fact tables
+Factless Fact tables
