@@ -54,7 +54,13 @@ SNOW FLAKE VS STAR Schema
 SNOW flake has more tables, primary keys/foreign keys
 
 # FACT TABLE
-Transaction Fact tables
-Periodic Snapshot Fact tables
-Accumulating Snapshot Fact tables
-Factless Fact tables
+1. Transaction Fact tables: facts/measurements from transaction
+2. Periodic Snapshot Fact tables: track a given measurement at regular intervals
+3. Accumulating Snapshot Fact tables: track the progress of business process through formally defined stages.
+4. Factless Fact tables:
+   -> record occurrence of a transaction that has no measurements
+   -> record coverage or eligibility relationships
+
+# Rules governing fact tables
+1. facts are available same grain (level of details)
+2. facts occur simultaneously
