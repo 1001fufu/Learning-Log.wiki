@@ -64,3 +64,9 @@ SNOW flake has more tables, primary keys/foreign keys
 # Rules governing fact tables
 1. facts are available same grain (level of details)
 2. facts occur simultaneously
+
+# Primary key
+Dimension table: primary key -> surrogate key, foreign key is other dim table's primary key
+Fact table: primary key -> combination of all foreign keys relating back to dim tables, even if fact table has natural key.
+
+
