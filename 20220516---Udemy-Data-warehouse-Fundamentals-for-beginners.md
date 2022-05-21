@@ -69,4 +69,17 @@ SNOW flake has more tables, primary keys/foreign keys
 Dimension table: primary key -> surrogate key, foreign key is other dim table's primary key
 Fact table: primary key -> combination of all foreign keys relating back to dim tables, even if fact table has natural key.
 
+# Accumulating Snapshot Fact tables
+![image](https://user-images.githubusercontent.com/19759637/169658304-0c6389b0-9784-40e7-897f-1d59918d586e.png)
+
+# Factless Fact Table
+1. first type: PK/FK only (sounds like association table)
+![image](https://user-images.githubusercontent.com/19759637/169660939-86f52221-3c98-48cc-8579-95decd83e826.png)
+
+# Compare fact tables in star vs snowflake schema
+Do not do centipede fat tables.
+![image](https://user-images.githubusercontent.com/19759637/169661363-615a38f4-1995-48c2-9d1a-cacfddb52d77.png)
+
+Do this
+![image](https://user-images.githubusercontent.com/19759637/169661406-5664dd13-955c-4447-974a-d826e21c23a8.png)
 
