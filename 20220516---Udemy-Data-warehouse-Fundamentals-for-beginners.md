@@ -83,3 +83,9 @@ Do not do centipede fat tables.
 Do this
 ![image](https://user-images.githubusercontent.com/19759637/169661406-5664dd13-955c-4447-974a-d826e21c23a8.png)
 
+# SCD - Slowly changing dimension
+![image](https://user-images.githubusercontent.com/19759637/169693913-c9b71cb7-9336-42ca-bf90-7486ac9ca8ef.png)
+![image](https://user-images.githubusercontent.com/19759637/169693969-08b75690-6559-4590-94fb-27549971a552.png)
+Type 1: new table
+Type 2: new row (surrogate key, 1: current_flag, 2: effective & expiry date)
+Type 3: new column (current division, previous division, every row change at the same time, like reorganization)
