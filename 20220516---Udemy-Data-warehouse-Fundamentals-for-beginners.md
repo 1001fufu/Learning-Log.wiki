@@ -86,6 +86,9 @@ Do this
 # SCD - Slowly changing dimension
 ![image](https://user-images.githubusercontent.com/19759637/169693913-c9b71cb7-9336-42ca-bf90-7486ac9ca8ef.png)
 ![image](https://user-images.githubusercontent.com/19759637/169693969-08b75690-6559-4590-94fb-27549971a552.png)
-Type 1: new table
-Type 2: new row (surrogate key, 1: current_flag, 2: effective & expiry date)
-Type 3: new column (current division, previous division, every row change at the same time, like reorganization)
+* Type 1: new table
+* Type 2: new row (surrogate key, 1: current_flag, 2: effective & expiry date)
+* Type 3: new column (current division, previous division, every row change at the same time, like reorganization)
+
+![image](https://user-images.githubusercontent.com/19759637/169698203-87b1c8a9-6afe-47bd-999f-331c8342851a.png)
+
