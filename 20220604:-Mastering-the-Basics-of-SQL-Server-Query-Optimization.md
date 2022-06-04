@@ -50,6 +50,40 @@ Now this is important and its _input be sorted_ on the _join predicate_.
 max(cost) = sum of inputs
 ![image](https://user-images.githubusercontent.com/19759637/171999450-2e7bd3bf-460b-4c1f-a460-f1c063243efc.png)
 
+## Join (Hash Join):
+Hash join requires an equality operator on the joint predicate.
+But unlike the merged joint, no need inputs to be sort.
+It's operators in both inputs are executed only once.
 
+The hash joint works by creating a hash table in memory.
+The up march will then use cardinality estimation to detect the smaller of the two inputs called the BUILD INPUTS.
+![image](https://user-images.githubusercontent.com/19759637/172003990-4b4a1f8e-eb91-43e2-a869-a555eb790827.png)
 
+# Parallelism
+It's a feature of SQL Server, which allows expensive queries to utilize more threads in order to complete quicker.
+
+* **Execution plans** - tells you how a query will be executed, or how a query was executed.
+* **Result Operator** - Represents SELECT statement and is the root element of the plan.
+* **Scan **- An index scan or table scan is when SQL Server has to scan the data or index pages to find the appropriate records.
+* **Seek **- a seek uses the index to pinpoint the records that are needed to satisfy the query.
+* **Bookmark Lookup **- the process of finding the actual data in the SQL table, based on an entry found in a non-clustered index.
+* **RID lookup** - if the table does not have clustered index, but a non-clustered index.
+* **Key Lookup** - a bookmark lookup on a table with a clustered index.
+* **Covering Index** - A covering index is a non-clustered index which includes all columns referenced in the query and therefore, the optimizer does not have to perform an additional lookup to the table in order to retrieve the data requested
+* **Aggregates **- Perform a calculation on a set of values and return a single value.Aggregate functions perform a calculation on a set of values and return a single value. (AVG,MIN,MAX)
+* **Stream Aggregate** - The operator for Stream Aggregate is very common, and it is the best way to aggregate a value, because it uses data that has been previously-sorted in order to perform the aggregation quickly.
+* **Hash Aggregate** - This aggregate does not require (or preserve) sort order, requires memory, and is blocking Hash aggregate excels at efficiently aggregating very large data sets.
+* **Nested Loop Join** - A Nested Loops join is a logical structure in which one loop (iteration) resides inside another one.
+* **Merge Join** - Because the rows are pre-sorted, a Merge join immediately begins the matching process. It reads a row from one input and compares it with the row of another input.
+* **Hash Join** - A Hash join is normally used when input tables are quite large and no adequate indexes exist on them. A Hash join is performed in two phases; the Build phase and the Probe phase and hence the hash join has two inputs i.e. build input and probe input.
+* **Parallelism** - Parallelism is a feature in SQL Server which allows expensive queries to utilize more threads in order to complete more quickly.
+* **Cost Threshold for Parallelism** - The optimizer uses that cost threshold to figure out when it should start evaluating plans that can use multiple threads.
+
+# Summary
+
+* The I/O Cost and CPU cost are not actual operators, but rather the cost numbers assigned by the Query Optimizer during its calculations.
+* Physical operators implement the operation described by logical operators. Each physical operator is an object or routine that performs an operation.
+* The SORT operation is a very expensive task, and it usually requires a lot of memory.
+* The easiest way to avoid a SORT is by creating an Index.
+* Quite often, the queries that qualify for parallelism are high IO queries.
 
