@@ -96,6 +96,6 @@ Selectivity: % input rows that satisfy
 # no 1 cause of performance related issues - out of date statistics
 * impact execution plan, recompile execution plan in plan cache
 ## statistic maintenance - auto update to kick in
-
+auto job: http://sqldbpros.com/wordpress/2010/10/fastest-way-to-update-stats-on-sql-server-with-fullscan/
 
 
