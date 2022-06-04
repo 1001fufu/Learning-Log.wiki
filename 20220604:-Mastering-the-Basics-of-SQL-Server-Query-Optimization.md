@@ -64,13 +64,13 @@ It's a feature of SQL Server, which allows expensive queries to utilize more thr
 
 * **Execution plans** - tells you how a query will be executed, or how a query was executed.
 * **Result Operator** - Represents SELECT statement and is the root element of the plan.
-* **Scan **- An index scan or table scan is when SQL Server has to scan the data or index pages to find the appropriate records.
-* **Seek **- a seek uses the index to pinpoint the records that are needed to satisfy the query.
-* **Bookmark Lookup **- the process of finding the actual data in the SQL table, based on an entry found in a non-clustered index.
+* **Scan** - An index scan or table scan is when SQL Server has to scan the data or index pages to find the appropriate records.
+* **Seek** - a seek uses the index to pinpoint the records that are needed to satisfy the query.
+* **Bookmark Lookup**- the process of finding the actual data in the SQL table, based on an entry found in a non-clustered index.
 * **RID lookup** - if the table does not have clustered index, but a non-clustered index.
 * **Key Lookup** - a bookmark lookup on a table with a clustered index.
 * **Covering Index** - A covering index is a non-clustered index which includes all columns referenced in the query and therefore, the optimizer does not have to perform an additional lookup to the table in order to retrieve the data requested
-* **Aggregates **- Perform a calculation on a set of values and return a single value.Aggregate functions perform a calculation on a set of values and return a single value. (AVG,MIN,MAX)
+* **Aggregates** - Perform a calculation on a set of values and return a single value.Aggregate functions perform a calculation on a set of values and return a single value. (AVG,MIN,MAX)
 * **Stream Aggregate** - The operator for Stream Aggregate is very common, and it is the best way to aggregate a value, because it uses data that has been previously-sorted in order to perform the aggregation quickly.
 * **Hash Aggregate** - This aggregate does not require (or preserve) sort order, requires memory, and is blocking Hash aggregate excels at efficiently aggregating very large data sets.
 * **Nested Loop Join** - A Nested Loops join is a logical structure in which one loop (iteration) resides inside another one.
@@ -97,5 +97,15 @@ Selectivity: % input rows that satisfy
 * impact execution plan, recompile execution plan in plan cache
 ## statistic maintenance - auto update to kick in
 auto job: http://sqldbpros.com/wordpress/2010/10/fastest-way-to-update-stats-on-sql-server-with-fullscan/
+
+* **Density** - Density is a ratio that shows just how many unique values there are within a given column, or set of columns. A high density (low **selectivity**, few unique values) will be of less use to the optimizer because it might not be the most efficient way of getting at your data.
+* **Histogram** - A function that counts the number of occurences of data that fall into each of a number of categories (also known as bins) and in distribution statistics these categories are chosen so as to represent the distribution of the data. It’s this information that the optimizer can use to estimate the number of rows returned by a given value.
+* **Cardinality** - Cardinality estimates are a prediction of the number of rows in the query result. The query optimizer uses these estimates to choose a plan for executing the query. The quality of the query plan has a direct impact on improving query performance.
+* **Sys.Stats** - Contains a row for each statistics object that exists for the tables, indexes, and indexed views in the database in SQL Server.
+* **AUTO_CREATE_STATISTICS** - the SQL Server will automatically create statistics for non-indexed columns that are used in your queries.
+* **AUTO_UPDATE_STATISTICS_ASYNC** - When this option is enabled, the Query Optimizer will not wait for the update of statistics, but will run the query first and update the outdated statistics afterwards. Your query will execute with the current statistics and a background process will start to update the statistics in a separate thread.
+* **AUTO_UPDATE_STATISTICS** - relies on number of rows changed or updated to determine if statistics update is needed. However, when a table becomes very large, the old threshold (a fixed rate – 20% of rows changed) may be too high and the Autostat process may not be triggered frequently enough. This could lead to potential performance problems.
+
+
 
 
