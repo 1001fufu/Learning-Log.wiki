@@ -87,3 +87,15 @@ It's a feature of SQL Server, which allows expensive queries to utilize more thr
 * The easiest way to avoid a SORT is by creating an Index.
 * Quite often, the queries that qualify for parallelism are high IO queries.
 
+# How statistics affect decision?
+Cardinality: no. of rows in a table
+Selectivity: % input rows that satisfy
+![image](https://user-images.githubusercontent.com/19759637/172006419-b33d2ae1-b1ac-419a-ad1c-c75470dc6a98.png)
+![image](https://user-images.githubusercontent.com/19759637/172006834-cc2e99d1-6ecd-4560-bcf6-0e4e35c86062.png)
+
+# no 1 cause of performance related issues - out of date statistics
+* impact execution plan, recompile execution plan in plan cache
+## statistic maintenance - auto update to kick in
+
+
+
