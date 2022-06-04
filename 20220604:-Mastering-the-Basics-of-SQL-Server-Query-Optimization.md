@@ -122,6 +122,29 @@ auto job: http://sqldbpros.com/wordpress/2010/10/fastest-way-to-update-stats-on-
 * Another nice thing about the output is that we can easily see IO and CPU estimated usage. This can give us critical insight into just how costly the query is for the box, the SAN or both.
 * Note: I've altered the column output of SET STATISTICS PROFILE ON for easy viewing.
 
+## Bad idea if table is a heap (table with no cluster index)
+## All sorts are bad.
+## unwinding the spool
+* They are internal in memory or on disk caches for temporary tables. (that is why call lazy)
+* creating covering index - remove lazy spool (temp table stored in cache that would be used multiple times in complex query.)
+
+**summary: **
+* **Index Scans** generally aren’t the sort of thing you’d want to see in a query plan. An index scan means that all the leaf-level pages of the index was searched to find the information for the query. Well, not necessarily all... the ones need to fulfill the query.
+* A **scan** is the opposite of a **seek**, where a seek uses the index to pinpoint the records that are needed to satisfy the query.
+* The missing indexes feature uses dynamic management objects and Showplan to provide information about missing indexes that could enhance SQL Server query performance.
+* The problem with just blindly creating this index is that SQL Server has decided that it is useful for a particular query (or handful of queries), but completely and unilaterally ignores the rest of the workload.
+* **SET STATISTICS IO ON** tells you the number of logical reads (including LOB), physical reads (including read-ahead and LOB), and how many times a table was scanned.
+* **Logical reads** are how many time SQL Server pulled pages from the buffer pool to satisfy the query.
+* A **heap** is a table without a clustered index. One or more non-clustered indexes can be created on tables stored as a heap. Data is stored in the heap without specifying an order.
+* To guarantee the order of rows returned from a heap, you must use the ORDER BY clause.
+* When a table is stored as a heap, individual rows are identified by reference to a row identifier (RID) consisting of the file number, data page number, and slot on the page. (Hence the operator name RID Lookup)
+* The **SORT** operator sorts all rows received by the operator into order.
+* It’s important to you keep in mind that, in some cases, the SORT operation is performed in the temporary database Tempdb which can lead to contention.
+* The **SORT** operation is a very **expensive** task, and it usually requires a lot of memory.
+* There are five types of Spool operations but they all share in common the way that they save their intermediate query results on the TempDB database.
+* A **spool reads** the data and saves it on TempDB. This process is used whenever the optimizer knows that the density of the column is high and the intermediate result is very complex to calculate.
+
+
 
 
 
